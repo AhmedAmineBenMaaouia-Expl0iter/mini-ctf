@@ -42,6 +42,10 @@ def test_invalid_form_creates_no_account(app, register, data, message):
     assert users(app) == []
 
 
+def test_eight_characters_are_enough(register):
+    assert register(password="12345678").location == "/connexion"
+
+
 def test_form_is_protected_against_csrf(app, register):
     app.config["WTF_CSRF_ENABLED"] = True
     assert register().status_code == 400

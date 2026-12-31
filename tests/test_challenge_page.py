@@ -8,6 +8,7 @@ def test_page_shows_the_challenge(client, login, add_challenge):
     page = client.get("/challenges/old-cipher").text
     for text in ("Old cipher", "Crypto", "100 points", "Read &lt;this&gt;.", "message.txt", "http://localhost:8001"):
         assert text in page
+    assert '<a href="/challenges/old-cipher/files/message.txt">message.txt</a>' in page
     assert "a" * 64 not in page
     assert "Secret hint" not in page
 
