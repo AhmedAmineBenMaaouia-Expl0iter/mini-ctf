@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% from "_form.html" import field %}
+{% block title %}Inscription - Mini CTF{% endblock %}
+{% block content %}
+<h1>Inscription</h1>
+<form method="post" novalidate>
+  {{ form.hidden_tag() }}
+  {{ field(form.username, "username") }}
+  {{ field(form.password, "new-password") }}
+  {{ field(form.confirm, "new-password") }}
+  {{ form.submit }}
+</form>
+{% endblock %}

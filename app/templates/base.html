@@ -7,7 +7,15 @@
   <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
-  <header><a href="{{ url_for('home') }}">Mini CTF</a></header>
-  <main>{% block content %}{% endblock %}</main>
+  <header>
+    <a class="brand" href="{{ url_for('home') }}">Mini CTF</a>
+    <nav>
+      <a href="{{ url_for('auth.register') }}">Inscription</a>
+    </nav>
+  </header>
+  <main>
+    {% for message in get_flashed_messages() %}<p class="message" role="status">{{ message }}</p>{% endfor %}
+    {% block content %}{% endblock %}
+  </main>
 </body>
 </html>

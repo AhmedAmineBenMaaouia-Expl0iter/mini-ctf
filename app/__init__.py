@@ -30,6 +30,10 @@ def create_app(config=None):
     db.init_app(app)
     csrf.init_app(app)
 
+    from app.auth import bp as auth_bp
+
+    app.register_blueprint(auth_bp)
+
     @app.get("/")
     def home():
         return render_template("home.html", categories=CATEGORIES)
