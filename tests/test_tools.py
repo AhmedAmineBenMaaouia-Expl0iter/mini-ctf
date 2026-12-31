@@ -42,9 +42,14 @@ def test_valid_challenge(tmp_path):
     ({"points": 10}, "points must be"),
     ({"points": True}, "points must be"),
     ({"flag_sha256": "abc"}, "flag_sha256 must be"),
+    ({"url": "javascript:alert(1)"}, "url must start"),
     ({"files": "a.txt"}, "files must be"),
     ({"files": ["missing.txt"]}, "file not found"),
-    ({"files": ["../challenge.yml"]}, "file not found"),
+    ({"files": ["../challenge.yml"]}, "simple path"),
+    ({"files": ["./a.txt"]}, "simple path"),
+    ({"files": ["sub\\a.txt"]}, "simple path"),
+    ({"files": ["a\0b"]}, "simple path"),
+    ({"files": [5]}, "simple path"),
 ])
 def test_invalid_challenge(tmp_path, changes, message):
     errors = validate_challenges.check(make(tmp_path, **changes))

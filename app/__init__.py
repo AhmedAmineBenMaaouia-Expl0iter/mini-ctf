@@ -1,4 +1,5 @@
 import os
+from pathlib import Path
 
 from flask import Flask, render_template
 from flask_login import LoginManager
@@ -24,6 +25,7 @@ def create_app(config=None):
     app.config.update(
         SECRET_KEY=os.environ.get("SECRET_KEY"),
         SQLALCHEMY_DATABASE_URI=os.environ.get("DATABASE_URL", "sqlite:///mini_ctf.db"),
+        CHALLENGES_DIR=Path(app.root_path).parent / "challenges",
         SESSION_COOKIE_HTTPONLY=True,
         SESSION_COOKIE_SAMESITE="Lax",
     )
@@ -36,9 +38,13 @@ def create_app(config=None):
     login_manager.init_app(app)
 
     from app.auth import bp as auth_bp
+    from app.challenges import bp as challenges_bp
+    from app.importer import import_command
     from app.models import User
 
     app.register_blueprint(auth_bp)
+    app.register_blueprint(challenges_bp)
+    app.cli.add_command(import_command)
 
     @login_manager.user_loader
     def load_user(user_id):

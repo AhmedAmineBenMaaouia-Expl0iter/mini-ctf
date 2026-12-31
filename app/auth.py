@@ -45,7 +45,7 @@ def is_local(target):
 @bp.route("/inscription", methods=["GET", "POST"])
 def register():
     if current_user.is_authenticated:
-        return redirect(url_for("home"))
+        return redirect(url_for("challenges.index"))
     form = RegisterForm()
     if form.validate_on_submit():
         user = User(username=form.username.data)
@@ -65,7 +65,7 @@ def register():
 @bp.route("/connexion", methods=["GET", "POST"])
 def login():
     if current_user.is_authenticated:
-        return redirect(url_for("home"))
+        return redirect(url_for("challenges.index"))
     form = LoginForm()
     if form.validate_on_submit():
         user = User.query.filter_by(username=form.username.data).first()
@@ -73,7 +73,7 @@ def login():
         if check_password_hash(password_hash, form.password.data) and user:
             login_user(user)
             target = request.args.get("next", "")
-            return redirect(target if is_local(target) else url_for("home"))
+            return redirect(target if is_local(target) else url_for("challenges.index"))
         flash("Nom d'utilisateur ou mot de passe incorrect.")
     return render_template("login.html", form=form)
 

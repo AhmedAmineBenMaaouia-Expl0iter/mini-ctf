@@ -23,12 +23,15 @@ python -c "import secrets; print(secrets.token_hex(32))"
 Collez la clé affichée après `SECRET_KEY=` dans `.env`, puis :
 
 ```
+flask import-challenges
 flask run --debug
 ```
 
 Le site est sur http://localhost:5000. Sous Linux ou macOS, utilisez `source .venv/bin/activate` et `cp`.
 
-Avec Docker, une fois `.env` rempli : `docker compose up --build`.
+Relancez `flask import-challenges` après chaque ajout ou modification d'un challenge.
+
+Avec Docker, une fois `.env` rempli : `docker compose up --build`, puis `docker compose exec platform flask import-challenges` dans un second terminal.
 
 ## Équipe
 
