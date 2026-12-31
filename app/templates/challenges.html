@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Challenges - Mini CTF{% endblock %}
+{% block content %}
+<h1>Challenges</h1>
+{% for category, challenges in groups.items() %}
+<section>
+  <h2>{{ categories[category] }}</h2>
+  {% if challenges %}
+  <ul class="cards">
+    {% for challenge in challenges %}
+    <li>
+      <strong>{{ challenge.title }}</strong>
+      <span>{{ challenge.difficulty|capitalize }}</span>
+      <span>{{ challenge.points }} points</span>
+    </li>
+    {% endfor %}
+  </ul>
+  {% else %}
+  <p>Aucun challenge dans cette catégorie pour le moment.</p>
+  {% endif %}
+</section>
+{% endfor %}
+{% endblock %}

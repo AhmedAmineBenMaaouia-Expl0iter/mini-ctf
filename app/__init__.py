@@ -38,10 +38,12 @@ def create_app(config=None):
     login_manager.init_app(app)
 
     from app.auth import bp as auth_bp
+    from app.challenges import bp as challenges_bp
     from app.importer import import_command
     from app.models import User
 
     app.register_blueprint(auth_bp)
+    app.register_blueprint(challenges_bp)
     app.cli.add_command(import_command)
 
     @login_manager.user_loader
