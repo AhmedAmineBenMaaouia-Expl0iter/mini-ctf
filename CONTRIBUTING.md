@@ -20,8 +20,8 @@ Le suivi se fait dans Jira. Une user story correspond à une branche et à une p
    ```
 
 4. Commencez chaque message de commit par la clé : `MCTF-12: ajouter le formulaire d'inscription`.
-5. Poussez la branche, ouvrez une pull request vers `main` et demandez une relecture.
-6. Après la fusion, passez le ticket à « Terminé ».
+5. Poussez la branche, ouvrez une pull request vers `main`, demandez une relecture et passez le ticket en « Revue en cours ».
+6. Après la fusion, passez le ticket à « Terminé(e) ».
 
 Si un flag se trouve dans un commit non poussé, lancez `git reset --soft origin/main`, retirez-le et refaites le commit. S'il est déjà poussé, changez le flag et son empreinte.
 

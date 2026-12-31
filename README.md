@@ -50,6 +50,7 @@ L'enseignant du cours est Scrum Master.
 
 Validation finale le mardi 05/01/2027.
 
+- [Tableau Jira](https://ahmedaminebenmaaouia.atlassian.net/jira/software/projects/MCTF/boards/2) (accès sur invitation)
 - [Product Backlog](docs/scrum/product-backlog.md)
 - [Planification des sprints](docs/scrum/sprint-plan.md)
 - [Événements Scrum](docs/scrum/ceremonies.md)
