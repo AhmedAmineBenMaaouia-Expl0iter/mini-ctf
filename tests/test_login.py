@@ -13,7 +13,7 @@ def app(app):
 
 
 def test_login_then_logout(client, login):
-    assert login().location == "/"
+    assert login().location == "/challenges"
     assert "alice" in client.get("/").text
     assert client.get("/reserved").text == "Players only"
     assert client.post("/deconnexion").location == "/"
@@ -22,7 +22,7 @@ def test_login_then_logout(client, login):
 
 
 def test_name_is_not_case_sensitive(login):
-    assert login("ALICE").location == "/"
+    assert login("ALICE").location == "/challenges"
 
 
 def test_wrong_name_and_wrong_password_show_the_same_message(client, login):
@@ -40,7 +40,7 @@ def test_visitor_is_sent_to_login_then_back(client, login):
 
 @pytest.mark.parametrize("target", ["https://evil.test", "//evil.test", "/\\evil.test", "/%09/evil.test", "evil"])
 def test_login_never_redirects_to_another_site(login, target):
-    assert login(url=f"/connexion?next={target}").location == "/"
+    assert login(url=f"/connexion?next={target}").location == "/challenges"
 
 
 def test_logout_needs_a_post(client, login):
@@ -54,5 +54,5 @@ def test_logout_twice_is_harmless(client):
 
 def test_logged_in_player_skips_login_and_register(client, login):
     login()
-    assert client.get("/connexion").location == "/"
-    assert client.get("/inscription").location == "/"
+    assert client.get("/connexion").location == "/challenges"
+    assert client.get("/inscription").location == "/challenges"
