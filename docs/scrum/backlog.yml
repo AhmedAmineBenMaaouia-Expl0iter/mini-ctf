@@ -1,0 +1,339 @@
+# Source unique du Product Backlog.
+# Après une modification : python tools/build_backlog.py
+
+priorisation: MoSCoW
+estimation: Planning Poker, suite de Fibonacci (points proposés, à confirmer par l'équipe)
+
+equipe:
+  Ahmed: {role: "Product Owner, équipe de développement", github: AhmedAmineBenMaaouia-Expl0iter}
+  Hiba: {role: Équipe de développement, github: hibahedfi03}
+  Sadok: {role: Équipe de développement, github: sadok77}
+
+epics:
+  E1: Comptes et accès
+  E2: Challenges et score
+  E3: Contenu CTF
+  E4: Qualité et livraison
+
+sprints:
+  - id: 1
+    debut: 2026-12-31
+    fin: 2027-01-01
+    objectif: Un joueur peut créer un compte, se connecter et consulter les challenges.
+  - id: 2
+    debut: 2027-01-02
+    fin: 2027-01-03
+    objectif: Un joueur peut résoudre un challenge de chaque catégorie et gagner des points.
+  - id: 3
+    debut: 2027-01-04
+    fin: 2027-01-04
+    objectif: La plateforme est sécurisée, administrable et prête pour la démonstration.
+
+pbis:
+  - id: US01
+    epic: E1
+    sprint: 1
+    titre: Inscription
+    story: En tant que visiteur, je veux créer un compte afin de participer au CTF.
+    priorite: Must
+    points: 3
+    responsable: Hiba
+    criteres:
+      - Le nom d'utilisateur est unique ; un doublon affiche une erreur claire.
+      - Le mot de passe contient au moins 8 caractères et il est stocké haché.
+      - Après l'inscription, le visiteur est redirigé vers la page de connexion.
+    taches:
+      - {nom: "Créer le modèle User", heures: 1}
+      - {nom: "Créer le formulaire et la route d'inscription", heures: 2}
+      - {nom: "Tester les cas valide, doublon et mot de passe trop court", heures: 1}
+
+  - id: US02
+    epic: E1
+    sprint: 1
+    titre: Connexion et déconnexion
+    story: En tant que joueur, je veux me connecter et me déconnecter afin de retrouver ma progression.
+    priorite: Must
+    points: 3
+    responsable: Hiba
+    criteres:
+      - Des identifiants valides ouvrent une session.
+      - Des identifiants invalides affichent un message qui ne dit pas quel champ est faux.
+      - Une page réservée aux joueurs redirige un visiteur vers la connexion.
+    taches:
+      - {nom: "Configurer Flask-Login", heures: 1}
+      - {nom: "Créer les routes et la page de connexion", heures: 1.5}
+      - {nom: "Tester la session et les pages protégées", heures: 1}
+
+  - id: US03
+    epic: E2
+    sprint: 1
+    titre: Charger les challenges depuis les fichiers
+    story: En tant qu'administrateur, je veux charger les challenges depuis des fichiers YAML afin d'en ajouter sans modifier le code.
+    priorite: Must
+    points: 5
+    responsable: Ahmed
+    criteres:
+      - Une commande charge tous les dossiers valides de challenges/ dans la base.
+      - Relancer la commande met à jour les challenges sans créer de doublon.
+      - Un fichier invalide est signalé avec son nom et la raison.
+    taches:
+      - {nom: "Créer le modèle Challenge", heures: 1}
+      - {nom: "Écrire la commande d'import", heures: 2.5}
+      - {nom: "Tester l'import, la mise à jour et les erreurs", heures: 1.5}
+
+  - id: US04
+    epic: E2
+    sprint: 1
+    titre: Liste des challenges
+    story: En tant que joueur, je veux voir les challenges par catégorie afin de choisir par où commencer.
+    priorite: Must
+    points: 3
+    responsable: Sadok
+    criteres:
+      - Les catégories Web, Crypto, Forensics et Reverse sont affichées.
+      - Chaque challenge affiche son titre, sa difficulté et ses points.
+      - Une catégorie vide affiche un message au lieu d'un espace vide.
+    taches:
+      - {nom: "Créer la route de la liste", heures: 1}
+      - {nom: "Créer la page groupée par catégorie", heures: 1.5}
+      - {nom: "Tester l'affichage et la catégorie vide", heures: 1}
+
+  - id: US05
+    epic: E2
+    sprint: 1
+    titre: Page d'un challenge
+    story: En tant que joueur, je veux ouvrir un challenge et télécharger ses fichiers afin de commencer à le résoudre.
+    priorite: Must
+    points: 3
+    responsable: Sadok
+    criteres:
+      - La page affiche la description, la catégorie, les points et les fichiers.
+      - Un fichier joint se télécharge ; aucun autre fichier du serveur n'est accessible.
+      - Un challenge inconnu renvoie une page 404.
+    taches:
+      - {nom: "Créer la route et la page de détail", heures: 1.5}
+      - {nom: "Créer le téléchargement sécurisé", heures: 1.5}
+      - {nom: "Tester le téléchargement et la page 404", heures: 1}
+
+  - id: US06
+    epic: E2
+    sprint: 2
+    titre: Soumettre un flag
+    story: En tant que joueur, je veux soumettre un flag afin de valider un challenge et gagner des points.
+    priorite: Must
+    points: 5
+    responsable: Ahmed
+    criteres:
+      - Un flag correct ajoute les points du challenge une seule fois.
+      - Un flag incorrect affiche une erreur et ne donne aucun point.
+      - Le challenge résolu est marqué comme tel dans la liste.
+    taches:
+      - {nom: "Créer le modèle Submission", heures: 1}
+      - {nom: "Créer la vérification par empreinte SHA-256", heures: 2}
+      - {nom: "Marquer les challenges résolus", heures: 1}
+      - {nom: "Tester les flags correct, incorrect et répété", heures: 1.5}
+
+  - id: US07
+    epic: E2
+    sprint: 2
+    titre: Classement
+    story: En tant que joueur, je veux voir le classement afin de me comparer aux autres.
+    priorite: Must
+    points: 3
+    responsable: Hiba
+    criteres:
+      - Les joueurs sont triés par score décroissant.
+      - À égalité, le premier à avoir atteint le score est devant.
+      - Le score affiché est la somme des challenges résolus.
+    taches:
+      - {nom: "Écrire le calcul des scores", heures: 1.5}
+      - {nom: "Créer la page du classement", heures: 1}
+      - {nom: "Tester le tri et les égalités", heures: 1}
+
+  - id: US08
+    epic: E3
+    sprint: 2
+    titre: Challenge Crypto
+    story: En tant que joueur, je veux résoudre un challenge de cryptographie afin de pratiquer l'analyse d'un chiffrement faible.
+    priorite: Must
+    points: 3
+    responsable: Hiba
+    criteres:
+      - Le challenge passe la validation automatique.
+      - Un autre membre de l'équipe le résout sans aide.
+      - La solution est gardée hors du dépôt public.
+    taches:
+      - {nom: "Concevoir le chiffrement et générer le fichier", heures: 2}
+      - {nom: "Écrire challenge.yml", heures: 0.5}
+      - {nom: "Faire tester par un autre membre", heures: 1}
+
+  - id: US09
+    epic: E3
+    sprint: 2
+    titre: Challenge Web
+    story: En tant que joueur, je veux exploiter une application web vulnérable afin de comprendre une faille courante.
+    priorite: Must
+    points: 5
+    responsable: Ahmed
+    criteres:
+      - L'application vulnérable est séparée de la plateforme et n'accède pas à sa base.
+      - Le flag est fourni par une variable d'environnement, pas dans le code.
+      - Un autre membre de l'équipe résout le challenge sans aide.
+    taches:
+      - {nom: "Créer l'application vulnérable", heures: 3}
+      - {nom: "L'isoler dans son propre conteneur", heures: 1.5}
+      - {nom: "Écrire challenge.yml et faire tester", heures: 1}
+
+  - id: US10
+    epic: E3
+    sprint: 2
+    titre: Challenge Forensics
+    story: En tant que joueur, je veux analyser un fichier suspect afin de retrouver une information cachée.
+    priorite: Must
+    points: 3
+    responsable: Sadok
+    criteres:
+      - Le fichier fourni ne contient aucune donnée personnelle réelle.
+      - Le challenge passe la validation automatique.
+      - Un autre membre de l'équipe le résout sans aide.
+    taches:
+      - {nom: "Préparer le fichier à analyser", heures: 2}
+      - {nom: "Écrire challenge.yml", heures: 0.5}
+      - {nom: "Faire tester par un autre membre", heures: 1}
+
+  - id: US11
+    epic: E3
+    sprint: 2
+    titre: Challenge Reverse
+    story: En tant que joueur, je veux analyser un programme compilé afin de retrouver le secret qu'il vérifie.
+    priorite: Must
+    points: 5
+    responsable: Sadok
+    criteres:
+      - Le flag n'apparaît pas en clair avec la commande strings.
+      - Le programme est inoffensif et son système cible est indiqué.
+      - Un autre membre de l'équipe le résout sans aide.
+    taches:
+      - {nom: "Écrire et compiler le programme", heures: 3}
+      - {nom: "Vérifier que le flag n'est pas visible", heures: 0.5}
+      - {nom: "Écrire challenge.yml et faire tester", heures: 1.5}
+
+  - id: US12
+    epic: E4
+    sprint: 3
+    titre: Limiter les tentatives
+    story: En tant qu'administrateur, je veux limiter les tentatives répétées afin d'empêcher la recherche de flags par force brute.
+    priorite: Should
+    points: 3
+    responsable: Ahmed
+    criteres:
+      - Plus de 10 soumissions par minute et par joueur sont refusées.
+      - Le joueur voit un message qui lui demande d'attendre.
+      - La même limite protège la page de connexion.
+    taches:
+      - {nom: "Créer la limite de tentatives", heures: 1.5}
+      - {nom: "L'appliquer aux flags et à la connexion", heures: 0.5}
+      - {nom: "Tester la limite", heures: 1}
+
+  - id: US13
+    epic: E1
+    sprint: 3
+    titre: Administrer les challenges
+    story: En tant qu'administrateur, je veux afficher ou masquer un challenge afin de contrôler ce que voient les joueurs.
+    priorite: Should
+    points: 3
+    responsable: Ahmed
+    criteres:
+      - Seul un administrateur accède à la page d'administration.
+      - Un challenge masqué disparaît de la liste et refuse les flags.
+    taches:
+      - {nom: "Ajouter le rôle administrateur", heures: 1}
+      - {nom: "Créer la page d'administration", heures: 1.5}
+      - {nom: "Tester les droits d'accès", heures: 1}
+
+  - id: US14
+    epic: E1
+    sprint: 3
+    titre: Profil et progression
+    story: En tant que joueur, je veux voir ma progression afin de savoir ce qu'il me reste à résoudre.
+    priorite: Should
+    points: 2
+    responsable: Hiba
+    criteres:
+      - Le profil affiche le score, le rang et les challenges résolus.
+      - Un joueur ne voit que sa propre page de profil.
+    taches:
+      - {nom: "Créer la page de profil", heures: 1.5}
+      - {nom: "Tester le contenu et l'accès", heures: 0.5}
+
+  - id: US15
+    epic: E2
+    sprint: 3
+    titre: Indices
+    story: En tant que joueur, je veux afficher un indice afin de ne pas rester bloqué.
+    priorite: Could
+    points: 2
+    responsable: Sadok
+    criteres:
+      - L'indice reste masqué jusqu'à ce que le joueur le demande.
+      - Un challenge sans indice n'affiche pas de bouton.
+    taches:
+      - {nom: "Afficher l'indice à la demande", heures: 1}
+      - {nom: "Tester avec et sans indice", heures: 0.5}
+
+  - id: US16
+    epic: E4
+    sprint: 3
+    titre: Démarrage avec Docker
+    story: En tant que membre de l'équipe, je veux tout démarrer avec une seule commande afin de préparer la démonstration rapidement.
+    priorite: Should
+    points: 2
+    responsable: Sadok
+    criteres:
+      - docker compose up démarre la plateforme et le challenge web.
+      - Les comptes et les scores sont conservés après un redémarrage.
+    taches:
+      - {nom: "Compléter docker-compose.yml", heures: 1}
+      - {nom: "Tester sur un second ordinateur", heures: 1}
+
+  - id: US17
+    epic: E4
+    sprint: 3
+    titre: Présentation et démonstration
+    story: En tant qu'enseignant, je veux une présentation appuyée sur Jira et une démonstration afin d'évaluer le projet.
+    priorite: Must
+    points: 3
+    responsable: Hiba
+    criteres:
+      - Le PowerPoint dure 12 à 15 minutes et couvre tous les points de l'énoncé.
+      - Il contient les captures du Planning Poker, de Jira et des graphiques.
+      - Le lien Jira est sur la dernière diapositive et l'accès est vérifié.
+    taches:
+      - {nom: "Rassembler les captures et les graphiques", heures: 1}
+      - {nom: "Rédiger les diapositives", heures: 2.5}
+      - {nom: "Répéter la démonstration à trois", heures: 1}
+
+  - id: US18
+    epic: E2
+    sprint: null
+    titre: Score dynamique
+    story: En tant que joueur, je veux que les points baissent quand un challenge est souvent résolu afin de valoriser les plus difficiles.
+    priorite: Won't
+    points: 5
+    responsable: null
+    criteres:
+      - Les points baissent selon le nombre de résolutions, jusqu'à un minimum.
+    taches: []
+
+  - id: US19
+    epic: E1
+    sprint: null
+    titre: Équipes de joueurs
+    story: En tant que joueur, je veux rejoindre une équipe afin de participer à plusieurs.
+    priorite: Won't
+    points: 8
+    responsable: null
+    criteres:
+      - Une équipe possède un score commun.
+      - Un joueur appartient à une seule équipe.
+    taches: []

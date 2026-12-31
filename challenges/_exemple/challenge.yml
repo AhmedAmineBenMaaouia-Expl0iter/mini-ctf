@@ -1,0 +1,15 @@
+# Copiez ce dossier vers challenges/<nom-du-challenge>/ puis modifiez les champs.
+title: Mon challenge
+category: crypto            # web, crypto, forensics ou reverse
+difficulty: facile          # facile, moyen ou difficile
+points: 100                 # de 50 à 500
+author: Prénom
+description: |
+  Expliquez au joueur ce qu'il doit faire.
+# Empreinte du flag, obtenue avec : python tools/hash_flag.py
+flag_sha256: "0000000000000000000000000000000000000000000000000000000000000000"
+
+# Champs facultatifs :
+# hint: Une aide pour le joueur.
+# files: [message.txt]      # placés dans le sous-dossier files/
+# url: http://localhost:8001

@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Mini CTF</h1>
+<p>Résolvez des challenges de sécurité, trouvez les flags et gagnez des points.</p>
+<ul class="categories">
+  {% for name in categories.values() %}
+  <li>{{ name }}</li>
+  {% endfor %}
+</ul>
+{% endblock %}
