@@ -9,7 +9,7 @@
   <ul class="cards">
     {% for challenge in challenges %}
     <li>
-      <strong>{{ challenge.title }}</strong>
+      <a href="{{ url_for('challenges.detail', slug=challenge.slug) }}">{{ challenge.title }}</a>
       <span>{{ challenge.difficulty|capitalize }}</span>
       <span>{{ challenge.points }} points</span>
     </li>

@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}{{ challenge.title }} - Mini CTF{% endblock %}
+{% block content %}
+<p><a href="{{ url_for('challenges.index') }}">Tous les challenges</a></p>
+<h1>{{ challenge.title }}</h1>
+<p>{{ categories[challenge.category] }}, {{ challenge.difficulty }}, {{ challenge.points }} points. Auteur : {{ challenge.author }}</p>
+<p class="description">{{ challenge.description }}</p>
+{% if challenge.url %}
+<p><a href="{{ challenge.url }}" target="_blank" rel="noopener noreferrer">Ouvrir le site du challenge</a></p>
+{% endif %}
+{% if challenge.files %}
+<h2>Fichiers</h2>
+<ul>
+  {% for name in challenge.files %}
+  <li><a href="{{ url_for('challenges.download', slug=challenge.slug, name=name) }}">{{ name }}</a></li>
+  {% endfor %}
+</ul>
+{% endif %}
+{% endblock %}
