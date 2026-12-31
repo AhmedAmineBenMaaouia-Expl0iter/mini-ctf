@@ -10,7 +10,16 @@
   <header>
     <a class="brand" href="{{ url_for('home') }}">Mini CTF</a>
     <nav>
+      {% if current_user.is_authenticated %}
+      <span>{{ current_user.username }}</span>
+      <form method="post" action="{{ url_for('auth.logout') }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <button>Déconnexion</button>
+      </form>
+      {% else %}
+      <a href="{{ url_for('auth.login') }}">Connexion</a>
       <a href="{{ url_for('auth.register') }}">Inscription</a>
+      {% endif %}
     </nav>
   </header>
   <main>

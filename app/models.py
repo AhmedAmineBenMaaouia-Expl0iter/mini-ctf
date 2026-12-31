@@ -1,11 +1,12 @@
 from datetime import UTC, datetime
 
+from flask_login import UserMixin
 from werkzeug.security import check_password_hash, generate_password_hash
 
 from app import db
 
 
-class User(db.Model):
+class User(UserMixin, db.Model):
     id = db.Column(db.Integer, primary_key=True)
     # NOCASE: "Alice" and "alice" are the same name.
     username = db.Column(db.String(30, collation="NOCASE"), unique=True, nullable=False)

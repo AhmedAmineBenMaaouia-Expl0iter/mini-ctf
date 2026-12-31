@@ -1,6 +1,13 @@
 {% extends "base.html" %}
+{% from "_form.html" import field %}
 {% block title %}Connexion - Mini CTF{% endblock %}
 {% block content %}
 <h1>Connexion</h1>
-<p>Le formulaire de connexion arrive avec la story US02.</p>
+<form method="post" novalidate>
+  {{ form.hidden_tag() }}
+  {{ field(form.username, "username") }}
+  {{ field(form.password, "current-password") }}
+  {{ form.submit }}
+</form>
+<p>Pas encore de compte ? <a href="{{ url_for('auth.register') }}">Inscrivez-vous</a>.</p>
 {% endblock %}

@@ -25,3 +25,12 @@ def register(client):
         return client.post("/inscription", data=data)
 
     return send
+
+
+@pytest.fixture
+def login(client, register):
+    def send(username="alice", password="correct-horse", url="/connexion"):
+        return client.post(url, data={"username": username, "password": password})
+
+    register()
+    return send
