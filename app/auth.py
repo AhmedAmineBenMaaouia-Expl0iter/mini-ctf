@@ -1,6 +1,8 @@
-from flask import Blueprint, flash, redirect, render_template, url_for
+from flask import Blueprint, flash, redirect, render_template, request, url_for
+from flask_login import current_user, login_user, logout_user
 from flask_wtf import FlaskForm
 from sqlalchemy.exc import IntegrityError
+from werkzeug.security import check_password_hash, generate_password_hash
 from wtforms import PasswordField, StringField, SubmitField
 from wtforms.validators import EqualTo, InputRequired, Length, Regexp
 
@@ -8,6 +10,9 @@ from app import db
 from app.models import User
 
 bp = Blueprint("auth", __name__)
+
+# Checked when the name is unknown, so that both failures take the same time.
+UNKNOWN_USER_HASH = generate_password_hash("unknown user")
 
 
 class RegisterForm(FlaskForm):
@@ -26,8 +31,21 @@ class RegisterForm(FlaskForm):
     submit = SubmitField("Créer mon compte")
 
 
+class LoginForm(FlaskForm):
+    username = StringField("Nom d'utilisateur", [InputRequired("Entrez votre nom d'utilisateur.")])
+    password = PasswordField("Mot de passe", [InputRequired("Entrez votre mot de passe.")])
+    submit = SubmitField("Se connecter")
+
+
+def is_local(target):
+    """Accept only a path of this site, to avoid redirecting to another one."""
+    return target.startswith("/") and not target.startswith("//") and "\\" not in target and target.isprintable()
+
+
 @bp.route("/inscription", methods=["GET", "POST"])
 def register():
+    if current_user.is_authenticated:
+        return redirect(url_for("home"))
     form = RegisterForm()
     if form.validate_on_submit():
         user = User(username=form.username.data)
@@ -44,6 +62,24 @@ def register():
     return render_template("register.html", form=form)
 
 
-@bp.get("/connexion")
+@bp.route("/connexion", methods=["GET", "POST"])
 def login():
-    return render_template("login.html")
+    if current_user.is_authenticated:
+        return redirect(url_for("home"))
+    form = LoginForm()
+    if form.validate_on_submit():
+        user = User.query.filter_by(username=form.username.data).first()
+        password_hash = user.password_hash if user else UNKNOWN_USER_HASH
+        if check_password_hash(password_hash, form.password.data) and user:
+            login_user(user)
+            target = request.args.get("next", "")
+            return redirect(target if is_local(target) else url_for("home"))
+        flash("Nom d'utilisateur ou mot de passe incorrect.")
+    return render_template("login.html", form=form)
+
+
+@bp.post("/deconnexion")
+def logout():
+    logout_user()
+    flash("Vous êtes déconnecté.")
+    return redirect(url_for("home"))

@@ -1,11 +1,15 @@
 import os
 
 from flask import Flask, render_template
+from flask_login import LoginManager
 from flask_sqlalchemy import SQLAlchemy
 from flask_wtf.csrf import CSRFProtect
 
 db = SQLAlchemy()
 csrf = CSRFProtect()
+login_manager = LoginManager()
+login_manager.login_view = "auth.login"
+login_manager.login_message = "Connectez-vous pour voir cette page."
 
 CATEGORIES = {
     "web": "Web",
@@ -29,10 +33,16 @@ def create_app(config=None):
 
     db.init_app(app)
     csrf.init_app(app)
+    login_manager.init_app(app)
 
     from app.auth import bp as auth_bp
+    from app.models import User
 
     app.register_blueprint(auth_bp)
+
+    @login_manager.user_loader
+    def load_user(user_id):
+        return db.session.get(User, int(user_id))
 
     @app.get("/")
     def home():
