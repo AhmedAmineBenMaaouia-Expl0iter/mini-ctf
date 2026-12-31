@@ -30,7 +30,7 @@ def check(folder):
         return ["challenge.yml is missing"]
     try:
         data = yaml.safe_load(path.read_text(encoding="utf-8"))
-    except (yaml.YAMLError, UnicodeDecodeError) as error:
+    except (yaml.YAMLError, ValueError, KeyError, RecursionError) as error:
         return [f"challenge.yml cannot be read: {error}"]
     if not isinstance(data, dict):
         return ["challenge.yml must contain fields"]
@@ -42,6 +42,8 @@ def check(folder):
     for name in ("title", "author", "description", "hint", "url"):
         if name in data and not text(data[name]):
             errors.append(f"{name} must be a non-empty text")
+    if text(data.get("url")) and not re.match(r"https?://", data["url"]):
+        errors.append("url must start with http:// or https://")
     if "category" in data and data["category"] not in sorted(CATEGORIES):
         errors.append(f"category must be one of {', '.join(sorted(CATEGORIES))}")
     if "difficulty" in data and data["difficulty"] not in sorted(DIFFICULTIES):
@@ -59,8 +61,9 @@ def check(folder):
         files = []
     allowed = (folder / "files").resolve()
     for name in files:
-        target = (allowed / str(name)).resolve()
-        if not text(name) or not target.is_relative_to(allowed) or not target.is_file():
+        if not text(name) or re.search(r'[\\:\0]', name) or any(p in ("", ".", "..") for p in name.split("/")):
+            errors.append(f"file name must be a simple path such as data/message.txt: {name!r}")
+        elif not (allowed / name).resolve().is_relative_to(allowed) or not (allowed / name).is_file():
             errors.append(f"file not found in files/: {name}")
     return errors
 

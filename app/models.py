@@ -18,3 +18,18 @@ class User(UserMixin, db.Model):
 
     def check_password(self, password):
         return check_password_hash(self.password_hash, password)
+
+
+class Challenge(db.Model):
+    id = db.Column(db.Integer, primary_key=True)
+    slug = db.Column(db.String(80), unique=True, nullable=False)
+    title = db.Column(db.String(120), nullable=False)
+    category = db.Column(db.String(20), nullable=False)
+    difficulty = db.Column(db.String(20), nullable=False)
+    points = db.Column(db.Integer, nullable=False)
+    author = db.Column(db.String(80), nullable=False)
+    description = db.Column(db.Text, nullable=False)
+    flag_sha256 = db.Column(db.String(64), nullable=False)
+    hint = db.Column(db.Text)
+    url = db.Column(db.String(255))
+    files = db.Column(db.JSON, nullable=False, default=list)

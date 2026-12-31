@@ -5,7 +5,8 @@
 3. Lancez `python tools/hash_flag.py` et copiez le résultat dans `flag_sha256`.
 4. Mettez les fichiers du joueur dans le sous-dossier `files/`.
 5. Lancez `python tools/validate_challenges.py`.
-6. Faites résoudre le challenge par un autre membre avant de fusionner.
+6. Lancez `flask import-challenges` pour le charger dans la plateforme.
+7. Faites résoudre le challenge par un autre membre avant de fusionner.
 
 ## Ce dépôt est public
 
