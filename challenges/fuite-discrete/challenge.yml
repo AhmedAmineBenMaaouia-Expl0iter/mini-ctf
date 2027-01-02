@@ -1,0 +1,14 @@
+title: Fuite discrète
+category: forensics
+difficulty: moyen
+points: 150
+author: Équipe Mini CTF
+description: |
+  Un poste du réseau semble envoyer un document confidentiel vers l'extérieur, mais le pare-feu n'a vu passer aucun transfert de fichier. Voici une capture de son trafic.
+
+  Trouvez comment les données sortent, puis reconstituez le document. Le flag est à l'intérieur.
+
+  Outils possibles : Wireshark, puis CyberChef ou Python. Les adresses et les noms de la capture sont fictifs.
+flag_sha256: "796ace45530e581f882c305a50a7a32b4a214f430208c7634f17ca1e81406fb0"
+hint: Regardez les noms demandés au serveur DNS. Certains sont longs, numérotés et ne contiennent que des lettres et les chiffres 2 à 7.
+files: [capture.pcap]
