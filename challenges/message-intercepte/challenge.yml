@@ -1,0 +1,16 @@
+title: Message intercepté
+category: crypto
+difficulty: facile
+points: 100
+author: Équipe Mini CTF
+description: |
+  Nous avons intercepté un message interne, écrit en hexadécimal dans message.hex.
+
+  Le service informatique a créé son propre chiffrement : un XOR avec une clé courte, répétée sur tout le message. Ses messages commencent toujours par « Bonjour equipe, », sans accent.
+
+  Retrouvez la clé, puis lisez le message. Le flag est à l'intérieur.
+
+  Outils possibles : CyberChef ou quelques lignes de Python.
+flag_sha256: "ef53fa79768a1d3bbad9d2c1f9928933a639aff10e8a47897e4a04e642a2723c"
+hint: Si C = M XOR K, alors K = C XOR M. Que donne le début du message chiffré combiné avec le texte que vous connaissez déjà ?
+files: [message.hex]
