@@ -41,9 +41,11 @@ def create_app(config=None):
     from app.challenges import bp as challenges_bp
     from app.importer import import_command
     from app.models import User
+    from app.scoreboard import bp as scoreboard_bp
 
     app.register_blueprint(auth_bp)
     app.register_blueprint(challenges_bp)
+    app.register_blueprint(scoreboard_bp)
     app.cli.add_command(import_command)
 
     @login_manager.user_loader

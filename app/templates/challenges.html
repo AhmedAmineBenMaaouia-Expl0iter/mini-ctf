@@ -12,6 +12,7 @@
       <a href="{{ url_for('challenges.detail', slug=challenge.slug) }}">{{ challenge.title }}</a>
       <span>{{ challenge.difficulty|capitalize }}</span>
       <span>{{ challenge.points }} points</span>
+      {% if challenge.id in solved %}<span class="solved">Résolu</span>{% endif %}
     </li>
     {% endfor %}
   </ul>
