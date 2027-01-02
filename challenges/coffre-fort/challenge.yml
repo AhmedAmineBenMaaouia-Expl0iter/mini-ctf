@@ -1,0 +1,14 @@
+title: Le coffre-fort
+category: reverse
+difficulty: moyen
+points: 250
+author: Équipe Mini CTF
+description: |
+  Ce programme demande un mot de passe et dit seulement s'il est correct. Retrouvez le mot de passe qu'il attend : c'est le flag.
+
+  Système cible : Linux 64 bits (x86-64), en ligne de commande. Sous Windows, utilisez WSL pour l'exécuter (chmod +x coffre, puis ./coffre), ou analysez-le sans l'exécuter. Le programme est inoffensif : il n'utilise ni fichier ni réseau.
+
+  Outils possibles : Ghidra, ou objdump et gdb.
+flag_sha256: "109ee2b629df864cbdbc5373113ae5f4267245bb2a9c4068c16a7b54d5d35e79"
+hint: Trouvez la fonction « verifier ». Elle transforme chaque caractère avec une clé de 4 octets et sa position, puis compare le résultat à un tableau. Chaque étape peut être inversée.
+files: [coffre]
