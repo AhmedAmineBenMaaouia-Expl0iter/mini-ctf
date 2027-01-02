@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% from "_form.html" import field %}
 {% block title %}{{ challenge.title }} - Mini CTF{% endblock %}
 {% block content %}
 <p><a href="{{ url_for('challenges.index') }}">Tous les challenges</a></p>
@@ -15,5 +16,15 @@
   <li><a href="{{ url_for('challenges.download', slug=challenge.slug, name=name) }}">{{ name }}</a></li>
   {% endfor %}
 </ul>
+{% endif %}
+<h2>Flag</h2>
+{% if solved %}
+<p class="solved">Challenge résolu</p>
+{% else %}
+<form method="post" novalidate>
+  {{ form.hidden_tag() }}
+  {{ field(form.flag, "off") }}
+  {{ form.submit }}
+</form>
 {% endif %}
 {% endblock %}
