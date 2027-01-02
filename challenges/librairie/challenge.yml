@@ -1,0 +1,14 @@
+title: La librairie
+category: web
+difficulty: moyen
+points: 200
+author: Équipe Mini CTF
+description: |
+  Cette petite librairie en ligne permet de chercher un livre par son titre. Sa base de données contient aussi une table qui n'est pas affichée sur le site.
+
+  Retrouvez le flag caché dans cette base.
+
+  Le site doit être démarré sur votre ordinateur (voir le README du projet). Un navigateur suffit.
+flag_sha256: "e622ca91e1657d791b2748027c4f9e661c57fdf83ed5002168bfc4a919c77884"
+hint: Cherchez une apostrophe seule et lisez l'erreur. La base est SQLite - la table sqlite_master décrit toutes les autres, et UNION permet d'ajouter des lignes à un résultat.
+url: http://127.0.0.1:8001

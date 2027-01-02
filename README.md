@@ -33,6 +33,15 @@ Relancez `flask import-challenges` après chaque ajout ou modification d'un chal
 
 Avec Docker, une fois `.env` rempli : `docker compose up --build`, puis `docker compose exec platform flask import-challenges` dans un second terminal.
 
+### Challenge Web
+
+Le challenge « La librairie » est un site vulnérable, séparé de la plateforme, sur http://127.0.0.1:8001.
+
+- Avec Docker, `docker compose up --build` démarre aussi ce site, dans son propre conteneur. Pour ne démarrer que lui : `docker compose up --build librairie`.
+- Sans Docker, dans un second terminal : `python challenges/librairie/server/app.py`. Arrêtez-le avec Ctrl+C après usage.
+
+Son flag vient de `private/web.env` (une ligne `FLAG=...`), partagé en privé et lu par Docker. Sans Docker, définissez-le avant de lancer le site : `set FLAG=...` dans `cmd`. Si le flag manque, le site fonctionne et affiche un message de réussite à la place : la faille est trouvée, mais la plateforme n'accepte pas ce message.
+
 ## Équipe
 
 | Membre | Rôle | GitHub |

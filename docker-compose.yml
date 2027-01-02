@@ -8,5 +8,23 @@ services:
       - data:/srv/instance
       - ./challenges:/srv/challenges:ro
 
+  # Vulnerable on purpose: its own network, no volume, and none of the platform's settings.
+  librairie:
+    build: challenges/librairie/server
+    env_file:
+      - path: private/web.env
+        required: false
+    ports:
+      - "127.0.0.1:8001:8001"
+    networks: [librairie]
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 256m
+    pids_limit: 50
+
+networks:
+  librairie:
+
 volumes:
   data:
