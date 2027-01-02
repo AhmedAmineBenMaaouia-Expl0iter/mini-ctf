@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Classement - Mini CTF{% endblock %}
+{% block content %}
+<h1>Classement</h1>
+<table>
+  <thead>
+    <tr><th scope="col">Rang</th><th scope="col">Joueur</th><th scope="col">Score</th></tr>
+  </thead>
+  <tbody>
+    {% for player in ranking %}
+    <tr{% if player.username == current_user.username %} class="me"{% endif %}>
+      <td>{{ loop.index }}</td><td>{{ player.username }}</td><td>{{ player.score }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+<p>À égalité, le premier joueur à avoir atteint le score est devant.</p>
+{% endblock %}

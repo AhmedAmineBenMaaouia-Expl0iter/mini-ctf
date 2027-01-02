@@ -15,3 +15,6 @@ input[type="submit"], button { cursor: pointer; }
 .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr)); gap: 1rem; padding: 0; list-style: none; }
 .cards li { display: grid; gap: .25rem; padding: 1rem; border: 1px solid var(--line); border-radius: .5rem; }
 .description { white-space: pre-line; }
+table { width: 100%; border-collapse: collapse; }
+th, td { padding: .5rem; border-bottom: 1px solid var(--line); text-align: left; }
+.me { font-weight: 700; }

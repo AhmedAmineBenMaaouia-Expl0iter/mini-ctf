@@ -4,7 +4,7 @@ Une petite plateforme CTF avec des challenges de Web, Crypto, Forensics et Rever
 
 > **Usage local uniquement.** Certains challenges seront vulnérables par conception. N'exposez pas ce projet sur Internet.
 
-**État :** comptes, challenges et envoi des flags. La suite est développée pendant les sprints.
+**État :** comptes, challenges, envoi des flags et classement. La suite est développée pendant les sprints.
 
 ## Démarrer
 
